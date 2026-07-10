@@ -1,692 +1,488 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bobby Hamilton — Built Different</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOBBY HAMILTON — Absolute Legend</title>
+<!-- In bobby-hamilton.html the font is embedded as a base64 data URI instead of this link -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --hull:#161D27;
-    --plate:#202B38;
-    --plate-raised:#28354459;
-    --rivet:#3A4A5C;
-    --rust:#C8813F;
-    --rust-bright:#E89B52;
-    --jagged:#9B82C4;
-    --jagged-bright:#B6A0DE;
-    --paper:#EDE6D6;
-    --paper-dim:#A7AEB8;
-    --line:#3A4858;
+  :root {
+    --ink: #171310;
+    --ink-2: #211b16;
+    --ink-3: #2c241d;
+    --gold: #f0b441;
+    --gold-deep: #c98f24;
+    --ember: #ce4b27;
+    --cream: #f0e6d2;
+    --cream-dim: #cfc3ab;
+    --smoke: #8c8478;
+    --display: 'Anton', 'Arial Narrow', system-ui, sans-serif;
+    --body: Georgia, 'Times New Roman', serif;
+    --util: ui-monospace, 'SF Mono', Menlo, monospace;
   }
 
-  *{margin:0;padding:0;box-sizing:border-box;}
+  * { box-sizing: border-box; }
 
-  html{scroll-behavior:smooth;}
-
-  body{
-    background:var(--hull);
-    color:var(--paper);
-    font-family:'Space Grotesk', sans-serif;
-    overflow-x:hidden;
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
 
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-x: hidden;
   }
 
-  /* ---------- shared utility ---------- */
-  .wrap{
-    max-width:1040px;
-    margin:0 auto;
-    padding:0 28px;
+  /* Subtle paper grain over everything */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    z-index: 5;
   }
 
-  .eyebrow{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.22em;
-    text-transform:uppercase;
-    color:var(--rust-bright);
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:18px;
-  }
-  .eyebrow::before{
-    content:"";
-    width:18px;height:2px;
-    background:var(--rust-bright);
-    display:inline-block;
-  }
+  a { color: var(--gold); }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-  h1,h2,h3{
-    font-family:'Oswald', sans-serif;
-    text-transform:uppercase;
-    letter-spacing:0.01em;
-    line-height:1.05;
-  }
-
-  .rivet{
-    position:absolute;
-    width:9px;height:9px;
-    border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, #6b7785, #1d2731 70%);
-    box-shadow:0 1px 2px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(0,0,0,0.4);
-  }
-
-  .panel{
-    position:relative;
-    background:linear-gradient(180deg, var(--plate), #1c2531);
-    border:1px solid var(--line);
-    border-radius:6px;
-  }
-  .panel .rivet:nth-of-type(1){top:10px;left:10px;}
-  .panel .rivet:nth-of-type(2){top:10px;right:10px;}
-  .panel .rivet:nth-of-type(3){bottom:10px;left:10px;}
-  .panel .rivet:nth-of-type(4){bottom:10px;right:10px;}
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
 
   /* ---------- HERO ---------- */
-  .hero{
-    position:relative;
-    min-height:92vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
+  .hero {
+    position: relative;
+    padding: 4.5rem 0 3.5rem;
+    text-align: center;
     background:
-      radial-gradient(ellipse 900px 500px at 80% -10%, rgba(155,130,196,0.16), transparent 60%),
-      repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,255,255,0.018) 38px 39px),
-      var(--hull);
-    border-bottom:1px solid var(--line);
+      radial-gradient(ellipse 90% 60% at 50% 0%, rgba(240,180,65,0.14), transparent 65%),
+      var(--ink);
+    border-bottom: 4px solid var(--gold);
+  }
+  .hero .eyebrow {
+    font-family: var(--util);
+    font-size: 0.8rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 1.25rem;
+  }
+  .hero .eyebrow::before, .hero .eyebrow::after { content: ' ★ '; color: var(--ember); }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.92;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .hero h1 .first {
+    display: block;
+    font-size: clamp(3.5rem, 13vw, 9rem);
+    color: var(--cream);
+    letter-spacing: 0.02em;
+  }
+  .hero h1 .last {
+    display: block;
+    font-size: clamp(2.6rem, 9.8vw, 6.8rem);
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    text-shadow: 0.045em 0.045em 0 var(--ember);
+  }
+  .hero .tagline {
+    max-width: 34rem;
+    margin: 1.75rem auto 0;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--cream-dim);
+    text-wrap: balance;
+  }
+  .hero .billing {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    font-family: var(--util);
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--smoke);
+  }
+  .hero .billing span { border-top: 1px solid var(--ink-3); padding-top: 0.6rem; }
+
+  /* ---------- TICKER ---------- */
+  .ticker {
+    background: var(--gold);
+    color: var(--ink);
+    overflow: hidden;
+    padding: 0.65rem 0;
+    border-bottom: 4px solid var(--ember);
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    animation: slide 28s linear infinite;
+  }
+  .ticker-track p {
+    margin: 0;
+    white-space: nowrap;
+    font-family: var(--display);
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .ticker-track p span::after { content: ' ★ '; color: var(--ember); }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 4.5rem 0; }
+  .kicker {
+    font-family: var(--util);
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin: 0 0 0.75rem;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(2rem, 5.5vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--cream);
+    margin: 0 0 1rem;
+    text-wrap: balance;
+  }
+  h2 em { font-style: normal; color: var(--gold); }
+  .lede { max-width: 42rem; color: var(--cream-dim); font-size: 1.125rem; }
+
+  /* ---------- STATS ---------- */
+  .stats-band { background: var(--ink-2); border-top: 1px solid var(--ink-3); border-bottom: 1px solid var(--ink-3); }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .stat {
+    border: 1px solid var(--ink-3);
+    background: var(--ink);
+    padding: 1.5rem 1.5rem 1.35rem;
+    position: relative;
+  }
+  .stat::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 4px;
+    background: var(--gold);
+  }
+  .stat .num {
+    font-family: var(--display);
+    font-size: 2.9rem;
+    line-height: 1;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .label {
+    font-family: var(--util);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-top: 0.6rem;
+  }
+  .stat .note { color: var(--cream-dim); font-size: 0.95rem; margin-top: 0.7rem; font-style: italic; }
+
+  /* ---------- SIGNATURE ABILITIES ---------- */
+  .feats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .feat {
+    border: 1px solid var(--ink-3);
+    background: var(--ink-2);
+    padding: 1.9rem 1.9rem 1.75rem;
+    position: relative;
+  }
+  .feat::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 4px;
+    background: var(--ember);
+  }
+  .feat .feat-tag {
+    font-family: var(--util);
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 0.9rem;
+  }
+  .feat h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 1.65rem;
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    color: var(--cream);
+    margin: 0 0 0.9rem;
+    text-wrap: balance;
+  }
+  .feat p { margin: 0; color: var(--cream-dim); text-wrap: pretty; }
+  .feat p + p { margin-top: 0.8rem; }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .quote {
+    background: var(--ink-2);
+    border: 1px solid var(--ink-3);
+    border-left: 4px solid var(--ember);
+    padding: 1.6rem 1.75rem;
+  }
+  .quote blockquote {
+    margin: 0;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--cream);
+    text-wrap: pretty;
+  }
+  .quote cite {
+    display: block;
+    margin-top: 1.1rem;
+    font-family: var(--util);
+    font-style: normal;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
   }
 
-  .hull-seams{
-    position:absolute;
-    inset:0;
-    background-image:
-      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size:120px 100%;
-    pointer-events:none;
-  }
-
-  .hero-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:26px 28px 0;
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.15em;
-    color:var(--paper-dim);
-    text-transform:uppercase;
-  }
-  .hero-top span.hl{color:var(--rust-bright);}
-
-  .hero-main{
-    padding:70px 28px 60px;
-    position:relative;
-  }
-
-  .hero-name{
-    font-size:clamp(54px, 11vw, 118px);
-    color:var(--paper);
-    font-weight:700;
-    opacity:0;
-    transform:translateY(18px);
-    animation:riseIn 0.8s 0.1s ease forwards;
-  }
-  .hero-name .accent{color:var(--rust-bright);}
-
-  .hero-sub{
-    margin-top:18px;
-    max-width:620px;
-    font-size:18px;
-    line-height:1.55;
-    color:var(--paper-dim);
-    opacity:0;
-    animation:riseIn 0.8s 0.35s ease forwards;
-  }
-
-  .hero-tags{
-    margin-top:30px;
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
-    opacity:0;
-    animation:riseIn 0.8s 0.55s ease forwards;
-  }
-  .tag{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.08em;
-    padding:8px 14px;
-    border:1px solid var(--line);
-    border-radius:30px;
-    color:var(--paper-dim);
-    background:rgba(255,255,255,0.02);
-  }
-  .tag b{color:var(--jagged-bright); font-weight:500;}
-
-  @keyframes riseIn{
-    to{opacity:1; transform:translateY(0);}
-  }
-
-  .scroll-cue{
-    position:absolute;
-    bottom:26px;
-    left:28px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.2em;
-    color:var(--paper-dim);
-    text-transform:uppercase;
-    display:flex;
-    align-items:center;
-    gap:8px;
-  }
-  .scroll-cue .bar{
-    width:1px;height:24px;
-    background:var(--paper-dim);
-    animation:pulseDown 1.6s infinite;
-    transform-origin:top;
-  }
-  @keyframes pulseDown{
-    0%,100%{opacity:0.25;}
-    50%{opacity:0.9;}
-  }
-
-  /* ---------- SECTION GENERIC ---------- */
-  section{
-    padding:90px 0;
-    position:relative;
-    border-bottom:1px solid var(--line);
-  }
-  section:last-of-type{border-bottom:none;}
-
-  .section-head{
-    margin-bottom:48px;
-  }
-  .section-head h2{
-    font-size:clamp(32px,5vw,46px);
-    color:var(--paper);
-  }
-  .section-head p{
-    margin-top:14px;
-    max-width:560px;
-    color:var(--paper-dim);
-    font-size:16px;
-    line-height:1.6;
-  }
-
-  /* ---------- THE INSTRUMENT (signature gauge) ---------- */
-  .instrument-section{
-    background:linear-gradient(180deg, #161d27, #131923);
-  }
-
-  .instrument-grid{
-    display:grid;
-    grid-template-columns:1.1fr 1fr;
-    gap:48px;
-    align-items:center;
-  }
-  @media (max-width:760px){
-    .instrument-grid{grid-template-columns:1fr;}
-  }
-
-  .gauge-panel{
-    padding:36px 30px 30px;
-  }
-  .gauge-label{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.18em;
-    text-transform:uppercase;
-    color:var(--paper-dim);
-    text-align:center;
-    margin-top:14px;
-  }
-  .gauge-readout{
-    text-align:center;
-    margin-top:6px;
-    font-family:'Oswald', sans-serif;
-    font-size:22px;
-    color:var(--rust-bright);
-    letter-spacing:0.04em;
-  }
-  .needle{
-    transform-origin:150px 150px;
-    animation:sweepNeedle 2.4s cubic-bezier(.2,.9,.25,1) forwards;
-  }
-  @keyframes sweepNeedle{
-    0%{transform:rotate(-92deg);}
-    60%{transform:rotate(64deg);}
-    80%{transform:rotate(46deg);}
-    100%{transform:rotate(56deg);}
-  }
-
-  .instrument-copy h3{
-    font-size:26px;
-    color:var(--paper);
-    margin-bottom:16px;
-  }
-  .instrument-copy p{
-    color:var(--paper-dim);
-    line-height:1.7;
-    font-size:16px;
-    margin-bottom:14px;
-  }
-  .spec-list{
-    margin-top:22px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-  }
-  .spec-row{
-    display:flex;
-    justify-content:space-between;
-    font-family:'JetBrains Mono', monospace;
-    font-size:13px;
-    border-bottom:1px dashed var(--line);
-    padding-bottom:8px;
-    color:var(--paper-dim);
-  }
-  .spec-row b{color:var(--paper); font-weight:500;}
-
-  /* ---------- THE DREAM ---------- */
-  .dream-section{
+  /* ---------- DEDICATION ---------- */
+  .dedication {
+    text-align: center;
     background:
-      radial-gradient(ellipse 700px 400px at 10% 0%, rgba(155,130,196,0.14), transparent 60%),
-      var(--hull);
+      radial-gradient(ellipse 80% 70% at 50% 100%, rgba(206,75,39,0.18), transparent 70%),
+      var(--ink);
+    border-top: 4px solid var(--gold);
+    padding: 5.5rem 0 5rem;
   }
-  .dream-card{
-    padding:42px 36px;
-    background:linear-gradient(160deg, #232038, #1a1f2e);
-    border:1px solid #3c3358;
-    border-radius:10px;
-    position:relative;
-    overflow:hidden;
+  .dedication h2 {
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
   }
-  .dream-card::before{
-    content:"";
-    position:absolute;
-    top:-60px; right:-60px;
-    width:220px; height:220px;
-    border-radius:50%;
-    background:radial-gradient(circle, rgba(182,160,222,0.18), transparent 70%);
+  .dedication .lede { margin: 1.5rem auto 0; }
+  .seal {
+    margin: 2.75rem auto 0;
+    width: 9.5rem;
+    height: 9.5rem;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: grid;
+    place-items: center;
+    gap: 0;
+    position: relative;
   }
-  .band-name{
-    font-family:'Oswald', sans-serif;
-    font-size:clamp(34px,6vw,56px);
-    color:var(--jagged-bright);
-    margin-bottom:6px;
+  .seal::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px dashed var(--gold-deep);
   }
-  .band-sub{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.15em;
-    text-transform:uppercase;
-    color:#8f86b3;
-    margin-bottom:24px;
+  .seal .seal-inner { text-align: center; }
+  .seal .big {
+    font-family: var(--display);
+    font-size: 2.1rem;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
   }
-  .setlist{
-    margin-top:24px;
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:10px 24px;
-  }
-  @media (max-width:600px){.setlist{grid-template-columns:1fr;}}
-  .setlist div{
-    font-family:'JetBrains Mono', monospace;
-    font-size:13px;
-    color:var(--paper-dim);
-    display:flex;
-    gap:10px;
-  }
-  .setlist div span{color:var(--jagged-bright);}
-
-  .dream-copy{
-    margin-top:26px;
-    color:var(--paper-dim);
-    line-height:1.7;
-    font-size:16px;
+  .seal .small {
+    font-family: var(--util);
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    display: block;
+    margin-top: 0.45rem;
   }
 
-  /* ---------- THE YARD (PSNS) ---------- */
-  .yard-section{
-    background:var(--hull);
-  }
-  .yard-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-  }
-  @media (max-width:760px){.yard-grid{grid-template-columns:1fr;}}
-  .yard-card{
-    padding:28px 22px;
-  }
-  .yard-card .num{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    color:var(--rust-bright);
-    letter-spacing:0.1em;
-  }
-  .yard-card h4{
-    font-family:'Oswald', sans-serif;
-    text-transform:uppercase;
-    font-size:19px;
-    margin:12px 0 10px;
-    color:var(--paper);
-  }
-  .yard-card p{
-    color:var(--paper-dim);
-    font-size:14.5px;
-    line-height:1.6;
-  }
-
-  /* ---------- MOTIVATION BANNER ---------- */
-  .motivation{
-    background:linear-gradient(180deg,#1c2531, #161d27);
-    text-align:center;
-    padding:110px 0;
-  }
-  .motivation .eyebrow{justify-content:center;}
-  .motivation .eyebrow::before{display:none;}
-  .motivation h2{
-    font-size:clamp(30px,6.5vw,64px);
-    line-height:1.15;
-    color:var(--paper);
-    max-width:800px;
-    margin:0 auto;
-  }
-  .motivation h2 .hl{color:var(--rust-bright);}
-  .motivation h2 .hl2{color:var(--jagged-bright);}
-  .affirmations{
-    margin-top:50px;
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:14px;
-  }
-  .affirm-pill{
-    font-family:'JetBrains Mono', monospace;
-    font-size:13px;
-    letter-spacing:0.04em;
-    padding:12px 20px;
-    border-radius:30px;
-    border:1px solid var(--line);
-    color:var(--paper-dim);
-    transition:border-color .2s, color .2s, transform .2s;
-  }
-  .affirm-pill:hover{
-    border-color:var(--rust-bright);
-    color:var(--paper);
-    transform:translateY(-2px);
-  }
-
-  /* ---------- STEVE FOOTER ---------- */
-  .steve-section{
-    padding:90px 0 70px;
-    background:
-      radial-gradient(ellipse 600px 360px at 50% 100%, rgba(200,129,63,0.14), transparent 65%),
-      var(--hull);
-  }
-  .steve-card{
-    max-width:680px;
-    margin:0 auto;
-    padding:46px 40px;
-    text-align:center;
-    border:1px solid var(--line);
-    border-radius:10px;
-    background:rgba(255,255,255,0.015);
-  }
-  .steve-badge{
-    width:54px;height:54px;
-    margin:0 auto 20px;
-    border-radius:50%;
-    border:2px solid var(--rust-bright);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-family:'Oswald',sans-serif;
-    font-size:20px;
-    color:var(--rust-bright);
-  }
-  .steve-card h3{
-    font-size:22px;
-    color:var(--paper);
-    margin-bottom:14px;
-    text-transform:none;
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:600;
-  }
-  .steve-card p{
-    color:var(--paper-dim);
-    line-height:1.7;
-    font-size:16px;
-  }
-  .steve-sign{
-    margin-top:22px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    color:var(--rust-bright);
-  }
-
-  footer{
-    text-align:center;
-    padding:30px 0 50px;
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.15em;
-    color:#5a6578;
-    text-transform:uppercase;
-  }
-
-  /* ---------- MOBILE OPTIMIZATION ---------- */
-  @media (max-width:600px){
-    .wrap{padding:0 18px;}
-
-    .hero{min-height:100vh;}
-    .hero-top{padding:18px 18px 0; font-size:10px; letter-spacing:0.1em;}
-    .hero-main{padding:36px 18px 50px;}
-    .hero-name{font-size:clamp(40px,13vw,64px);}
-    .hero-sub{font-size:15.5px; max-width:100%;}
-    .hero-tags{gap:8px;}
-    .tag{font-size:10.5px; padding:7px 11px;}
-    .scroll-cue{left:18px; bottom:18px;}
-
-    section{padding:60px 0;}
-    .section-head{margin-bottom:32px;}
-    .section-head h2{font-size:clamp(26px,7vw,34px);}
-    .section-head p{font-size:14.5px;}
-
-    .gauge-panel{padding:24px 16px 22px;}
-    .gauge-readout{font-size:18px;}
-
-    .instrument-grid{gap:32px;}
-    .instrument-copy h3{font-size:21px;}
-    .instrument-copy p{font-size:14.5px;}
-    .spec-row{font-size:12px; flex-wrap:wrap; gap:4px;}
-
-    .dream-card{padding:28px 20px;}
-    .band-name{font-size:clamp(28px,9vw,40px);}
-    .band-sub{font-size:10.5px;}
-    .dream-copy{font-size:14.5px;}
-
-    .yard-grid{gap:14px;}
-    .yard-card{padding:22px 18px;}
-
-    .motivation{padding:70px 0;}
-    .motivation h2{font-size:clamp(24px,8vw,38px);}
-    .affirmations{margin-top:34px; gap:10px;}
-    .affirm-pill{font-size:12px; padding:10px 16px;}
-
-    .steve-section{padding:60px 0 50px;}
-    .steve-card{padding:32px 22px; border-radius:8px;}
-    .steve-card h3{font-size:19px;}
-    .steve-card p{font-size:14.5px;}
-
-    footer{font-size:10px; padding:24px 0 40px;}
-  }
-
-  @media (max-width:380px){
-    .hero-name{font-size:clamp(34px,14vw,52px);}
-    .hero-tags{flex-direction:column; align-items:flex-start;}
-    .setlist{gap:8px;}
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem 2.5rem;
+    font-family: var(--util);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    border-top: 1px solid var(--ink-3);
   }
 </style>
 </head>
 <body>
 
-<!-- ===================== HERO ===================== -->
-<section class="hero">
-  <div class="hull-seams"></div>
-  <div class="hero-top">
-    <span>HULL NO. BH&#8209;001</span>
-    <span class="hl">STATUS: FULLY OPERATIONAL</span>
-  </div>
-  <div class="hero-main wrap">
-    <h1 class="hero-name">BOBBY<br><span class="accent">HAMILTON.</span></h1>
-    <p class="hero-sub">Teacher by day. Frontman by destiny. Holder of a snap release point so low it's been measured, logged, and respected by everyone who's witnessed it.</p>
-    <div class="hero-tags">
-      <span class="tag">PSNS WORKFORCE</span>
-      <span class="tag">FOUNDER, <b>JAGGED LITTLE SNAP</b></span>
-      <span class="tag">SUB-WAISTLINE SNAP DIVISION</span>
-    </div>
-  </div>
-  <div class="scroll-cue"><span class="bar"></span> SCROLL</div>
-</section>
-
-<!-- ===================== THE INSTRUMENT ===================== -->
-<section class="instrument-section">
+<header class="hero">
   <div class="wrap">
-    <div class="instrument-grid">
-
-      <div class="gauge-panel panel">
-        <div class="rivet"></div><div class="rivet"></div><div class="rivet"></div><div class="rivet"></div>
-        <svg viewBox="0 0 300 200" width="100%" height="auto">
-          <defs>
-            <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#9B82C4"/>
-              <stop offset="55%" stop-color="#C8813F"/>
-              <stop offset="100%" stop-color="#E89B52"/>
-            </linearGradient>
-          </defs>
-          <path d="M 30 160 A 120 120 0 0 1 270 160" fill="none" stroke="#2c3a4a" stroke-width="14" stroke-linecap="round"/>
-          <path d="M 30 160 A 120 120 0 0 1 270 160" fill="none" stroke="url(#arcGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="0" opacity="0.85"/>
-          <g class="needle">
-            <line x1="150" y1="160" x2="150" y2="55" stroke="#EDE6D6" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="150" cy="160" r="7" fill="#EDE6D6"/>
-          </g>
-          <text x="32" y="185" fill="#7e8a99" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="start">LOW</text>
-          <text x="268" y="185" fill="#7e8a99" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="end">RIDICULOUS</text>
-        </svg>
-        <div class="gauge-label">RELEASE POINT — RELATIVE TO WAISTLINE</div>
-        <div class="gauge-readout">−14.5° BELOW SPEC. AND HOLDING.</div>
-      </div>
-
-      <div class="instrument-copy">
-        <div class="eyebrow">THE SIGNATURE MOVE</div>
-        <h3>The Full-Extension, Sub-Waistline Snap.</h3>
-        <p>Most people snap near the hip out of habit, not commitment. Bobby extends the entire arm — full lockout — and lets it ride until the snap fires well below the waistline. It's not a party trick. It's a discipline.</p>
-        <p>Engineers at the yard build to tolerance. Bobby built his own tolerance, then beat it.</p>
-        <div class="spec-list">
-          <div class="spec-row"><span>Arm extension</span><b>Full lockout, no exceptions</b></div>
-          <div class="spec-row"><span>Snap origin</span><b>Below the beltline</b></div>
-          <div class="spec-row"><span>Consistency rating</span><b>Every. Single. Time.</b></div>
-          <div class="spec-row"><span>Witness reaction</span><b>Stunned silence, then applause</b></div>
-        </div>
-      </div>
-
+    <p class="eyebrow">The one &middot; The only</p>
+    <h1>
+      <span class="first">Bobby</span>
+      <span class="last">Hamilton</span>
+    </h1>
+    <p class="tagline">Certified cool guy. Undisputed great friend. Loved beyond all reasonable measurement.</p>
+    <div class="billing">
+      <span>Est. Legendary</span>
+      <span>Undefeated in Being Awesome</span>
+      <span>Hometown Favorite</span>
     </div>
   </div>
-</section>
+</header>
 
-<!-- ===================== THE DREAM ===================== -->
-<section class="dream-section">
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <p><span>Absolute legend</span><span>Cool guy confirmed</span><span>Loved by everyone</span><span>The people's champ</span><span>Sub-waist snap champion</span><span>Future Alanis Morissette frontman</span><span>One of one</span><span>Bobby Hamilton</span></p>
+    <p><span>Absolute legend</span><span>Cool guy confirmed</span><span>Loved by everyone</span><span>The people's champ</span><span>Sub-waist snap champion</span><span>Future Alanis Morissette frontman</span><span>One of one</span><span>Bobby Hamilton</span></p>
+  </div>
+</div>
+
+<section>
   <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">THE DREAM</div>
-      <h2>One man. One mission. Six strings of irony.</h2>
-      <p>Long before the steel and the snaps, there was the dream — and it never left.</p>
-    </div>
-    <div class="dream-card">
-      <div class="band-sub">BOBBY HAMILTON PRESENTS</div>
-      <div class="band-name">Jagged Little Snap</div>
-      <div class="band-sub">an Alanis Morissette tribute, fronted by a man with full-extension follow-through</div>
-      <p class="dream-copy">Every great frontman starts somewhere — a garage, a break room, a half-formed idea that won't quit knocking. Bobby's had the setlist mapped for years. He's got the voice, the conviction, and a stage presence built from a thousand confident snaps. All that's left is the first rehearsal.</p>
-      <div class="setlist">
-        <div><span>01</span> Hand In My Pocket (Snap Optional)</div>
-        <div><span>02</span> Ironic — Reprise</div>
-        <div><span>03</span> You Oughta Know (The Yard)</div>
-        <div><span>04</span> Head Over Feet, Arm Fully Extended</div>
-      </div>
-    </div>
+    <p class="kicker">The Man Himself</p>
+    <h2>Some guys are cool. <em>Bobby is the standard.</em></h2>
+    <p class="lede">
+      There are people who walk into a room, and then there are people the room has been waiting for.
+      Bobby Hamilton is the second kind. The kind of guy who shows up when it matters, laughs at your
+      worst jokes like they're your best ones, and makes everybody around him a little more themselves.
+      This page exists for one reason: to put on the record what everyone who knows him already knows.
+    </p>
   </div>
 </section>
 
-<!-- ===================== THE YARD ===================== -->
-<section class="yard-section">
+<section class="stats-band">
   <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">THE DAY JOB</div>
-      <h2>Built at PSNS. Tested everywhere else.</h2>
-      <p>Puget Sound Naval Shipyard doesn't run on luck. It runs on people who show up, do the work, and don't cut corners — Bobby included.</p>
-    </div>
-    <div class="yard-grid">
-      <div class="yard-card panel">
-        <div class="rivet"></div><div class="rivet"></div><div class="rivet"></div><div class="rivet"></div>
-        <div class="num">01</div>
-        <h4>Shows Up</h4>
-        <p>Every shift, every day. The kind of reliability the fleet is actually built on.</p>
+    <p class="kicker">Official Record</p>
+    <h2>Certified facts &amp; figures</h2>
+    <div class="stats">
+      <div class="stat">
+        <div class="num">100%</div>
+        <div class="label">Coolness rating</div>
+        <div class="note">Audited annually. Never once dipped.</div>
       </div>
-      <div class="yard-card panel">
-        <div class="rivet"></div><div class="rivet"></div><div class="rivet"></div><div class="rivet"></div>
-        <div class="num">02</div>
-        <h4>Holds The Line</h4>
-        <p>Precision work all day. Then precision snaps all night. The standards don't change.</p>
+      <div class="stat">
+        <div class="num">0</div>
+        <div class="label">Times he let a friend down</div>
+        <div class="note">A flawless career statistic.</div>
       </div>
-      <div class="yard-card panel">
-        <div class="rivet"></div><div class="rivet"></div><div class="rivet"></div><div class="rivet"></div>
-        <div class="num">03</div>
-        <h4>Keeps The Dream Welded On</h4>
-        <p>A day job pays the bills. It doesn't get to decide what you're capable of.</p>
+      <div class="stat">
+        <div class="num">&infin;</div>
+        <div class="label">Amount he is loved</div>
+        <div class="note">Measurement equipment maxed out.</div>
+      </div>
+      <div class="stat">
+        <div class="num">All</div>
+        <div class="label">Rooms improved by his arrival</div>
+        <div class="note">Every single one. No exceptions found.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== MOTIVATION ===================== -->
-<section class="motivation">
+<section>
   <div class="wrap">
-    <div class="eyebrow">A WORD FOR BOBBY</div>
-    <h2>You don't snap <span class="hl">near</span> the line, Bobby.<br>You snap <span class="hl2">past</span> it.</h2>
-    <div class="affirmations">
-      <span class="affirm-pill">Full extension is a mindset.</span>
-      <span class="affirm-pill">The band starts when you say it starts.</span>
-      <span class="affirm-pill">PSNS built ships. You're building a legacy.</span>
-      <span class="affirm-pill">Low snap, high standards.</span>
-      <span class="affirm-pill">Ironic doesn't mean impossible.</span>
+    <p class="kicker">Documented Abilities</p>
+    <h2>Skills that <em>defy explanation</em></h2>
+    <div class="feats">
+      <div class="feat">
+        <p class="feat-tag">Signature Move</p>
+        <h3>The Sub-Waist Snap</h3>
+        <p>
+          Anyone can snap. Amateurs snap at chest height, elbows flailing, begging for attention.
+          Bobby snaps with his hand held strictly below waist level — crisp, clean, thunderous —
+          and never once looks down to check. That's not a party trick. That's discipline.
+        </p>
+        <p>
+          Witnesses report the snap arrives before you even see the hand move. Scientists remain baffled.
+          The hand remains below the belt. The snap remains perfect.
+        </p>
+      </div>
+      <div class="feat">
+        <p class="feat-tag">Coming Soon</p>
+        <h3>The Alanis Morissette Cover Band</h3>
+        <p>
+          It doesn't exist yet, and it's already the greatest cover band of all time. When Bobby
+          finally assembles his Alanis Morissette tribute act, "You Oughta Know" will never be
+          the same — and neither will anyone in the audience.
+        </p>
+        <p>
+          Isn't it ironic? A band with zero rehearsals, zero members, and zero shows,
+          somehow already booked solid in the hearts of everyone who knows him. We'd buy tickets today.
+        </p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== STEVE ===================== -->
-<section class="steve-section">
+<section class="stats-band">
   <div class="wrap">
-    <div class="steve-card">
-      <div class="steve-badge">S</div>
-      <h3>One more thing, Bobby.</h3>
-      <p>Whatever happens with the snap, the shipyard, or the day "Jagged Little Snap" finally takes the stage — your buddy Steve has your back. No matter what. Always has, always will.</p>
-      <div class="steve-sign">— STEVE</div>
+    <p class="kicker">Sworn Testimony</p>
+    <h2>The people have spoken</h2>
+    <div class="quotes">
+      <div class="quote">
+        <blockquote>Bobby's the guy you call when everything goes sideways — and somehow, an hour later, you're both laughing about it.</blockquote>
+        <cite>— Everyone who's ever needed him</cite>
+      </div>
+      <div class="quote">
+        <blockquote>I've met a lot of people. Bobby Hamilton is the only one I'd describe as genuinely, structurally cool. It goes all the way down.</blockquote>
+        <cite>— A reliable witness</cite>
+      </div>
+      <div class="quote">
+        <blockquote>He remembers the little stuff. Asks about the thing you mentioned three weeks ago. That's the whole secret, and Bobby's had it figured out forever.</blockquote>
+        <cite>— The entire friend group</cite>
+      </div>
     </div>
   </div>
 </section>
 
-<footer>BOBBY HAMILTON &middot; SNAP LOW &middot; DREAM LOUD</footer>
+<section class="dedication">
+  <div class="wrap">
+    <p class="kicker">For the Record</p>
+    <h2>Bobby — <em>you are loved.</em></h2>
+    <p class="lede">
+      Not for anything you did. Not for anything you have to prove.
+      Just for being exactly who you are. Whatever today looks like, know this:
+      the people in your corner aren't going anywhere. Ever.
+    </p>
+    <div class="seal" role="img" aria-label="Official seal: Bobby Hamilton, certified legend">
+      <div class="seal-inner">
+        <span class="big">B.H.</span>
+        <span class="small">Certified<br>Legend</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built with love for Bobby Hamilton &middot; From the people who think the world of you
+</footer>
 
 </body>
 </html>
